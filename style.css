@@ -1,0 +1,448 @@
+/* ==========================================================================
+   1. CONFIGURACIÓN DE COLORES OFICIALES (BASADO EN TU LOGOTIPO)
+   ========================================================================== */
+:root {
+    --primary-blue: #003A8C;       /* Azul Corporativo de la Imagen - Confianza */
+    --accent-turquoise: #00B7C7;   /* Turquesa de la Imagen - Innovación */
+    --executive-grey: #5E6472;     /* Gris Ejecutivo de la Imagen - Estructura */
+    --deep-navy: #001C44;          /* Contraste profundo para fondos oscuros */
+    --light-bg-grey: #F8FAFC;      /* Fondo limpio de lectura alterno */
+    --pure-white: #FFFFFF;
+    --text-main-color: #2D3142;
+    
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+    
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --shadow-premium: 0 15px 35px rgba(0, 58, 140, 0.05);
+    --shadow-premium-hover: 0 25px 50px rgba(0, 58, 140, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-main-color);
+    background-color: var(--pure-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 92%;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.text-center { text-align: center; }
+
+/* DECORADORES COHERENTES DE MARCA */
+.section-title-wrapper { margin-bottom: 60px; }
+.section-pretitle {
+    font-family: var(--font-heading);
+    color: var(--accent-turquoise);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+}
+.section-main-title {
+    font-family: var(--font-heading);
+    font-size: 2.3rem;
+    color: var(--primary-blue);
+    font-weight: 800;
+}
+.section-decorator-line {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-blue), var(--accent-turquoise));
+    margin-top: 15px;
+    border-radius: 2px;
+}
+.center-line { margin-left: auto; margin-right: auto; }
+
+/* COMPONENTE BOTÓN PREMIUM */
+.btn-premium {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 35px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+/* ==========================================================================
+   2. BARRA SUPERIOR & NAVEGACIÓN FIJA CON LOGO IDENTITARIO
+   ========================================================================== */
+.top-bar {
+    background-color: var(--deep-navy);
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.top-bar-container { display: flex; justify-content: space-between; align-items: center; }
+.top-contact-info a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-right: 25px;
+    transition: var(--transition-smooth);
+}
+.top-contact-info a i { color: var(--accent-turquoise); margin-right: 6px; }
+.top-contact-info a:hover { color: var(--accent-turquoise); }
+.top-social-info a {
+    color: rgba(255, 255, 255, 0.7);
+    margin-left: 15px;
+    font-size: 0.9rem;
+    transition: var(--transition-smooth);
+}
+.top-social-info a:hover { color: var(--accent-turquoise); }
+
+/* ENCABEZADO PREMIUM */
+.main-header {
+    background-color: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0; width: 100%; z-index: 1000;
+    box-shadow: 0 4px 25px rgba(0, 58, 140, 0.04);
+    padding: 15px 0;
+}
+.header-container { display: flex; justify-content: space-between; align-items: center; }
+
+/* DISEÑO PREMIUM DEL LOGOTIPO DIGITAL */
+.brand-logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+.logo-graphics {
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, var(--primary-blue), var(--accent-turquoise));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+}
+.logo-text-identity {
+    display: flex;
+    flex-direction: column;
+}
+.logo-name-brand {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+    line-height: 1;
+    letter-spacing: 2px;
+}
+.logo-subtitle-brand {
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--accent-turquoise);
+    letter-spacing: 3.5px;
+    margin-top: 2px;
+}
+
+/* NAVEGACIÓN */
+.nav-navigation { display: flex; align-items: center; gap: 30px; }
+.nav-item-link {
+    text-decoration: none;
+    color: var(--text-main-color);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+.nav-item-link:not(.header-btn-cta)::after {
+    content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px;
+    background-color: var(--accent-turquoise);
+    transition: var(--transition-smooth);
+}
+.nav-item-link:hover:not(.header-btn-cta) { color: var(--primary-blue); }
+.nav-item-link:hover::after { width: 100%; }
+
+.header-btn-cta {
+    background-color: var(--primary-blue);
+    color: var(--pure-white) !important;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+.header-btn-cta:hover {
+    background-color: var(--accent-turquoise);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 183, 199, 0.25);
+}
+
+.menu-toggle-checkbox, .menu-toggle-label { display: none; }
+
+/* ==========================================================================
+   3. SECCIÓN HERO (PANTALLA COMPLETA)
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    height: calc(100vh - 120px);
+    min-height: 600px;
+    background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1600');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+}
+.hero-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(0, 58, 140, 0.94) 0%, rgba(0, 28, 68, 0.88) 100%);
+    z-index: 1;
+}
+.hero-container-content { position: relative; z-index: 2; color: var(--pure-white); max-width: 800px; }
+.hero-tagline {
+    font-family: var(--font-heading); color: var(--accent-turquoise);
+    font-weight: 600; letter-spacing: 4px; font-size: 0.85rem;
+    display: block; margin-bottom: 20px;
+}
+.hero-main-title {
+    font-family: var(--font-heading); font-size: 3.8rem; font-weight: 800; line-height: 1.15; margin-bottom: 25px;
+}
+.hero-main-title span { color: var(--accent-turquoise); }
+.hero-description-text { font-size: 1.2rem; color: rgba(255, 255, 255, 0.85); margin-bottom: 40px; font-weight: 300; }
+.hero-actions-container { display: flex; gap: 20px; }
+
+.btn-solid-turquoise { background-color: var(--accent-turquoise); color: var(--deep-navy); }
+.btn-solid-turquoise:hover {
+    background-color: var(--pure-white); transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(255, 255, 255, 0.15);
+}
+.btn-outline-white { border-color: rgba(255, 255, 255, 0.4); color: var(--pure-white); }
+.btn-outline-white:hover { border-color: var(--accent-turquoise); background-color: rgba(0, 183, 199, 0.1); transform: translateY(-3px); }
+
+/* ==========================================================================
+   4. TARJETAS DE SERVICIOS PREMIUM
+   ========================================================================== */
+.services-section { background-color: var(--light-bg-grey); }
+.services-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+.service-premium-card {
+    background-color: var(--pure-white); padding: 45px 35px; border-radius: 6px;
+    box-shadow: var(--shadow-premium); transition: var(--transition-smooth);
+    position: relative; overflow: hidden; border-top: 4px solid transparent;
+}
+.card-icon-box {
+    font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 25px; transition: var(--transition-smooth);
+}
+.service-premium-card h3 { font-family: var(--font-heading); font-size: 1.35rem; color: var(--deep-navy); margin-bottom: 15px; font-weight: 700; }
+.service-premium-card p { color: var(--executive-grey); font-size: 0.95rem; margin-bottom: 25px; }
+.service-card-link { text-decoration: none; color: var(--primary-blue); font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition-smooth); }
+
+.service-premium-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-premium-hover); border-top-color: var(--accent-turquoise); }
+.service-premium-card:hover .card-icon-box { color: var(--accent-turquoise); transform: scale(1.1); }
+.service-premium-card:hover .service-card-link { color: var(--accent-turquoise); }
+
+/* ==========================================================================
+   5. SECCIÓN INDICADORES EMPRESARIALES
+   ========================================================================== */
+.counter-stats-section { background-color: var(--deep-navy); padding: 65px 0; color: var(--pure-white); }
+.counter-grid-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; text-align: center; }
+.counter-numeric-val { font-family: var(--font-heading); font-size: 3.2rem; font-weight: 800; color: var(--accent-turquoise); margin-bottom: 5px; }
+.counter-label-text { font-size: 1rem; color: rgba(255, 255, 255, 0.75); }
+
+/* ==========================================================================
+   6. QUIÉNES SOMOS & ACORDEÓN
+   ========================================================================== */
+.about-grid-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+.about-visual-side { position: relative; }
+.about-image-frame { width: 100%; border-radius: 6px; overflow: hidden; box-shadow: var(--shadow-premium-hover); }
+.about-image-frame img { width: 100%; height: auto; display: block; transition: var(--transition-smooth); }
+.about-experience-badge {
+    position: absolute; bottom: -25px; right: -25px; background-color: var(--primary-blue);
+    color: var(--pure-white); padding: 25px 30px; border-radius: 4px; box-shadow: 0 15px 35px rgba(0,58,140,0.25);
+}
+.about-experience-badge h4 { color: var(--accent-turquoise); margin-bottom: 5px; }
+.about-history-paragraph { color: var(--executive-grey); font-size: 1.05rem; margin-bottom: 30px; }
+
+.corporate-statements-accordion details { background-color: var(--light-bg-grey); margin-bottom: 12px; border-radius: 4px; }
+.corporate-statements-accordion summary { padding: 16px 20px; font-family: var(--font-heading); font-weight: 600; color: var(--deep-navy); cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; }
+.corporate-statements-accordion summary::-webkit-details-marker { display: none; }
+.corporate-statements-accordion summary i { color: var(--accent-turquoise); }
+.corporate-statements-accordion details p { padding: 0 20px 20px 48px; color: var(--executive-grey); font-size: 0.95rem; }
+
+.values-internal-title { font-family: var(--font-heading); color: var(--primary-blue); font-size: 1.4rem; margin: 35px 0 20px 0; }
+.corporate-values-list { list-style: none; }
+.corporate-values-list li { position: relative; padding-left: 30px; margin-bottom: 12px; font-size: 0.95rem; }
+.corporate-values-list li i { position: absolute; left: 0; top: 4px; color: var(--accent-turquoise); }
+
+/* ==========================================================================
+   7. SECTORES ATENDIDOS & PROCESO (LÍNEA DE TIEMPO)
+   ========================================================================== */
+.sectors-section { background-color: var(--light-bg-grey); }
+.sectors-grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
+.sector-minimalist-card { background-color: var(--pure-white); padding: 35px 25px; border-radius: 4px; text-align: center; box-shadow: var(--shadow-premium); transition: var(--transition-smooth); }
+.sector-minimalist-card i { font-size: 2.3rem; color: var(--executive-grey); margin-bottom: 18px; transition: var(--transition-smooth); }
+.sector-minimalist-card h4 { font-family: var(--font-heading); font-size: 1.1rem; color: var(--deep-navy); }
+
+.sector-minimalist-card:hover { background-color: var(--primary-blue); transform: scale(1.04); }
+.sector-minimalist-card:hover i { color: var(--accent-turquoise); }
+.sector-minimalist-card:hover h4 { color: var(--pure-white); }
+
+/* PROCESO */
+.horizontal-timeline-container { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; position: relative; margin-top: 40px; }
+.horizontal-timeline-container::before { content: ''; position: absolute; top: 30px; left: 0; width: 100%; height: 2px; background-color: #E2E8F0; z-index: 1; }
+.timeline-step-node { text-align: center; position: relative; z-index: 2; }
+.node-number { width: 60px; height: 60px; background-color: var(--pure-white); border: 3px solid var(--primary-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; font-family: var(--font-heading); font-weight: 700; color: var(--primary-blue); transition: var(--transition-smooth); }
+.timeline-step-node h4 { font-family: var(--font-heading); font-size: 1.15rem; color: var(--deep-navy); margin-bottom: 8px; }
+.timeline-step-node p { font-size: 0.88rem; color: var(--executive-grey); }
+.timeline-step-node:hover .node-number { background-color: var(--accent-turquoise); border-color: var(--accent-turquoise); color: var(--deep-navy); transform: scale(1.1); }
+
+/* ==========================================================================
+   8. TESTIMONIOS (CARRUSEL CSS PURO)
+   ========================================================================== */
+.testimonials-section { background-color: var(--light-bg-grey); }
+.pure-css-slider { max-width: 850px; margin: 0 auto; position: relative; overflow: hidden; }
+.pure-css-slider input[type="radio"] { display: none; }
+.slider-slides-container { display: flex; width: 200%; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.testimonial-slide-card { width: 50%; padding: 20px; }
+.client-rating { color: #FFC107; margin-bottom: 20px; }
+.testimonial-text-quote { font-size: 1.3rem; font-style: italic; color: var(--deep-navy); margin-bottom: 30px; }
+.client-profile-meta { display: flex; align-items: center; gap: 15px; }
+.client-profile-meta img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+.client-profile-meta h5 { font-family: var(--font-heading); color: var(--primary-blue); }
+
+.slide-radio-1:checked ~ .slider-slides-container { transform: translateX(0%); }
+.slide-radio-2:checked ~ .slider-slides-container { transform: translateX(-50%); }
+.slider-navigation-dots { display: flex; justify-content: center; gap: 10px; margin-top: 35px; }
+.dot-nav { width: 12px; height: 12px; background-color: #CBD5E1; border-radius: 50%; cursor: pointer; }
+.slide-radio-1:checked ~ .slider-navigation-dots .dot-nav:nth-child(1),
+.slide-radio-2:checked ~ .slider-navigation-dots .dot-nav:nth-child(2) { background-color: var(--primary-blue); width: 28px; border-radius: 6px; }
+
+/* ==========================================================================
+   9. BLOG & LLAMADA A LA ACCIÓN
+   ========================================================================== */
+.blog-articles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; }
+.blog-card-item { background-color: var(--pure-white); border-radius: 6px; overflow: hidden; box-shadow: var(--shadow-premium); transition: var(--transition-smooth); }
+.blog-card-thumbnail { width: 100%; height: 220px; overflow: hidden; }
+.blog-card-thumbnail img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition-smooth); }
+.blog-card-body-content { padding: 30px; }
+.blog-category-tag { background-color: rgba(0, 58, 140, 0.06); color: var(--primary-blue); padding: 4px 12px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; display: inline-block; margin-bottom: 15px; }
+.blog-card-body-content h4 { font-family: var(--font-heading); font-size: 1.2rem; color: var(--deep-navy); margin-bottom: 12px; }
+.blog-read-more-btn { text-decoration: none; color: var(--primary-blue); font-weight: 600; font-size: 0.88rem; }
+
+.blog-card-item:hover { transform: translateY(-6px); box-shadow: var(--shadow-premium-hover); }
+.blog-card-item:hover .blog-card-thumbnail img { transform: scale(1.05); }
+
+/* CTA */
+.call-to-action-premium-section { background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-turquoise) 100%); padding: 80px 0; color: var(--pure-white); }
+.call-to-action-premium-section h3 { font-family: var(--font-heading); font-size: 2.3rem; margin-bottom: 15px; }
+.call-to-action-premium-section p { font-size: 1.1rem; margin-bottom: 35px; opacity: 0.9; }
+.btn-solid-white-cta { background-color: var(--pure-white); color: var(--primary-blue); }
+.btn-solid-white-cta:hover { background-color: var(--deep-navy); color: var(--pure-white); transform: translateY(-3px); }
+
+/* ==========================================================================
+   10. FORMULARIO DE CONTACTO HUB
+   ========================================================================== */
+.contact-grid-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; }
+.form-block-title { font-family: var(--font-heading); font-size: 1.6rem; color: var(--primary-blue); margin-bottom: 30px; }
+.premium-corporate-form { display: flex; flex-direction: column; gap: 20px; }
+.form-row-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-input-group { display: flex; flex-direction: column; gap: 8px; }
+.form-input-group label { font-size: 0.88rem; font-weight: 500; }
+.form-input-group input, .form-input-group select, .form-input-group textarea { padding: 12px 16px; border: 1px solid #E2E8F0; border-radius: 4px; font-family: var(--font-body); font-size: 0.92rem; background-color: var(--light-bg-grey); transition: var(--transition-smooth); }
+.form-input-group input:focus, .form-input-group select:focus, .form-input-group textarea:focus { outline: none; border-color: var(--primary-blue); background-color: var(--pure-white); box-shadow: 0 0 0 3px rgba(0, 58, 140, 0.08); }
+.btn-submit-form { background-color: var(--primary-blue); color: var(--pure-white); align-self: start; margin-top: 10px; }
+.btn-submit-form:hover { background-color: var(--deep-navy); transform: translateY(-2px); }
+
+.corporate-data-card { background-color: var(--deep-navy); color: var(--pure-white); padding: 40px; border-radius: 4px; margin-bottom: 30px; }
+.corporate-data-card h4 { font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 25px; border-bottom: 2px solid var(--accent-turquoise); padding-bottom: 10px; }
+.data-detail-line { display: flex; gap: 15px; margin-bottom: 22px; }
+.data-detail-line i { font-size: 1.3rem; color: var(--accent-turquoise); }
+.data-detail-line span { display: block; font-size: 0.85rem; opacity: 0.6; }
+.data-detail-line a, .data-detail-line p { color: var(--pure-white); text-decoration: none; font-weight: 500; }
+.google-map-iframe-wrapper { border-radius: 4px; overflow: hidden; box-shadow: var(--shadow-premium); }
+
+/* ==========================================================================
+   11. FOOTER CORPORATIVO PREMIUM
+   ========================================================================== */
+.corporate-premium-footer { background-color: #00122B; color: var(--pure-white); padding-top: 80px; }
+.footer-grid-columns { display: grid; grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr; gap: 40px; padding-bottom: 50px; }
+.footer-brand-logo { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: var(--accent-turquoise); margin-bottom: 20px; }
+.footer-brand-description { font-size: 0.88rem; color: #A0AEC0; }
+.footer-column-title { font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 22px; position: relative; }
+.footer-column-title::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 35px; height: 2px; background-color: var(--accent-turquoise); }
+.footer-links-navigation { list-style: none; }
+.footer-links-navigation li { margin-bottom: 12px; }
+.footer-links-navigation li a { color: #A0AEC0; text-decoration: none; font-size: 0.9rem; transition: var(--transition-smooth); }
+.footer-links-navigation li a:hover { color: var(--accent-turquoise); padding-left: 5px; }
+.footer-contact-text-line { font-size: 0.9rem; color: #A0AEC0; margin-bottom: 12px; }
+.footer-contact-text-line i { color: var(--accent-turquoise); margin-right: 8px; }
+.footer-social-networks { display: flex; gap: 12px; margin-top: 20px; }
+.footer-social-networks a { width: 38px; height: 38px; background-color: rgba(255, 255, 255, 0.05); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--pure-white); text-decoration: none; transition: var(--transition-smooth); }
+.footer-social-networks a:hover { background-color: var(--accent-turquoise); color: var(--deep-navy); }
+
+.footer-copyright-bottom-bar { background-color: #000A1A; padding: 30px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.bottom-bar-flex-layout { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.footer-quote-philosophy { font-size: 0.85rem; letter-spacing: 1px; color: #718096; max-width: 600px; font-weight: 600; }
+.footer-copy-text { font-size: 0.85rem; color: #718096; }
+
+/* ==========================================================================
+   12. BOTÓN FLOTANTE DE WHATSAPP
+   ========================================================================== */
+.floating-whatsapp-trigger {
+    position: fixed; bottom: 30px; right: 30px; background-color: #25D366; color: white;
+    padding: 14px 18px; border-radius: 50px; box-shadow: 0 8px 30px rgba(37, 211, 102, 0.35);
+    text-decoration: none; display: flex; align-items: center; gap: 10px; z-index: 9999; transition: var(--transition-smooth);
+}
+.floating-whatsapp-trigger i { font-size: 1.8rem; }
+.whatsapp-badge-label { font-weight: 600; font-size: 0.9rem; max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.floating-whatsapp-trigger:hover { background-color: #20ba5a; transform: scale(1.05) translateY(-3px); }
+.floating-whatsapp-trigger:hover .whatsapp-badge-label { max-width: 170px; }
+
+/* ==========================================================================
+   13. ADAPTABILIDAD TOTAL RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .hero-main-title { font-size: 3rem; }
+    .about-grid-layout, .contact-grid-layout { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid-columns { grid-template-columns: repeat(2, 1fr); }
+    .horizontal-timeline-container { grid-template-columns: 1fr; gap: 40px; }
+    .horizontal-timeline-container::before { display: none; }
+}
+
+@media (max-width: 768px) {
+    .menu-toggle-label { display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+    .menu-toggle-label span { width: 25px; height: 3px; background-color: var(--primary-blue); transition: var(--transition-smooth); }
+    .nav-navigation {
+        position: absolute; top: 100%; left: 0; width: 100%; background-color: var(--pure-white);
+        flex-direction: column; padding: 30px 0; gap: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out;
+    }
+    .menu-toggle-checkbox:checked ~ .nav-navigation { max-height: 400px; }
+    
+    .top-bar { display: none; }
+    .hero-section { height: auto; padding: 100px 0; }
+    .hero-main-title { font-size: 2.3rem; }
+    .hero-actions-container { flex-direction: column; }
+    .bottom-bar-flex-layout { flex-direction: column; text-align: center; }
+    .footer-grid-columns { grid-template-columns: 1fr; }
+    .about-experience-badge { position: relative; bottom: 0; right: 0; margin-top: 20px; max-width: 100%; }
+    .form-row-dual { grid-template-columns: 1fr; }
+    .btn-submit-form { width: 100%; }
+}
